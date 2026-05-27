@@ -1,0 +1,12 @@
+.agents
+.codex
+.next
+AGENTS.md
+coverage
+docs
+dist
+node_modules
+pnpm-lock.yaml
+progress.md
+public/config.js
+tasks.json
