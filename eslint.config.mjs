@@ -189,6 +189,7 @@ export default defineConfig(
             "react-dom/*",
             "vitest/config",
             "zod/*",
+            "@testing-library/jest-dom/vitest",
             "@/application/*",
             "@/application/styles/*",
             "@/entities/*",
