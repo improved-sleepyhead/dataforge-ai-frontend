@@ -1,6 +1,7 @@
-import type { Metadata } from "next"
+import { AppProviders } from "@/application/providers"
+import "@/application/styles/globals.css"
 
-import "@/app/styles/globals.css"
+import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "DataForge AI",
@@ -14,7 +15,9 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <AppProviders>{children}</AppProviders>
+      </body>
     </html>
   )
 }

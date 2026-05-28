@@ -13,8 +13,8 @@ import tseslint from "typescript-eslint"
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const higherThanShared = [
-  "@/app",
-  "@/app/**",
+  "@/application",
+  "@/application/**",
   "@/pages",
   "@/pages/**",
   "@/widgets",
@@ -26,8 +26,8 @@ const higherThanShared = [
 ]
 
 const higherThanEntities = [
-  "@/app",
-  "@/app/**",
+  "@/application",
+  "@/application/**",
   "@/pages",
   "@/pages/**",
   "@/widgets",
@@ -37,17 +37,22 @@ const higherThanEntities = [
 ]
 
 const higherThanFeatures = [
-  "@/app",
-  "@/app/**",
+  "@/application",
+  "@/application/**",
   "@/pages",
   "@/pages/**",
   "@/widgets",
   "@/widgets/**"
 ]
 
-const higherThanWidgets = ["@/app", "@/app/**", "@/pages", "@/pages/**"]
+const higherThanWidgets = [
+  "@/application",
+  "@/application/**",
+  "@/pages",
+  "@/pages/**"
+]
 
-const higherThanPages = ["@/app", "@/app/**"]
+const higherThanPages = ["@/application", "@/application/**"]
 
 const sharedPublicSubmoduleEntryPoints = [
   "@/shared/config",
@@ -183,13 +188,12 @@ export default defineConfig(
             "react-dom/*",
             "vitest/config",
             "zod/*",
-            "@/app/styles/*",
-            "@/app/*",
+            "@/application/*",
+            "@/application/styles/*",
             "@/entities/*",
             "@/features/*",
             "@/pages/*",
             "@/shared/*",
-            "@/views/*",
             "@/widgets/*",
             ...sharedPublicSubmoduleEntryPoints
           ]
@@ -201,8 +205,6 @@ export default defineConfig(
     files: [
       "src/pages/*/index.ts",
       "src/pages/*/{ui,model,api,lib,config}/index.ts",
-      "src/views/*/index.ts",
-      "src/views/*/{ui,model,api,lib,config}/index.ts",
       "src/widgets/*/index.ts",
       "src/widgets/*/{ui,model,api,lib,config}/index.ts",
       "src/features/*/index.ts",
@@ -280,7 +282,7 @@ export default defineConfig(
     }
   },
   {
-    files: ["src/views/**/*.{ts,tsx}"],
+    files: ["src/pages/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-imports": [
         "error",

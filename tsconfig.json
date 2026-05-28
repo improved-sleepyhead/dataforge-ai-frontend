@@ -26,12 +26,16 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "@/pages": ["src/views/index.ts"],
-      "@/pages/*": ["src/views/*"]
+      "@/application": ["src/application/index.ts"],
+      "@/application/*": ["src/application/*"],
+      "@/pages": ["src/pages/index.ts"],
+      "@/pages/*": ["src/pages/*"]
     }
   },
   "include": [
     "next-env.d.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
     "src/**/*.ts",
     "src/**/*.tsx",
     "next.config.ts",
