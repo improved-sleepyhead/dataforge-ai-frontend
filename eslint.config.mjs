@@ -65,6 +65,7 @@ export default defineConfig(
       ".next/**",
       ".agents/**",
       ".codex/**",
+      ".kiro/**",
       "AGENTS.md",
       "coverage/**",
       "docs/**",
