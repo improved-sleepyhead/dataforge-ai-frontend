@@ -1,7 +1,9 @@
 import Image from "next/image"
 import Link from "next/link"
 
+import { ThemeToggle } from "@/features/theme-toggle"
 import { env } from "@/shared/config/env"
+import { Button } from "@/shared/ui"
 
 const workflowItems = [
   "Upload signed archive",
@@ -21,9 +23,12 @@ export function WelcomePage() {
           height={41}
           priority
         />
-        <Link className="secondary-link" href="/login">
-          Sign in
-        </Link>
+        <div className="welcome-actions">
+          <ThemeToggle />
+          <Link className="secondary-link" href="/login">
+            Sign in
+          </Link>
+        </div>
       </header>
 
       <section className="hero-section">
@@ -34,12 +39,12 @@ export function WelcomePage() {
             export steps into one project workspace for ML and data teams.
           </p>
           <div className="hero-actions">
-            <Link className="primary-button" href="/login">
-              Sign in
-            </Link>
-            <a className="secondary-button" href="#workflow">
-              View workflow
-            </a>
+            <Button asChild size="lg">
+              <Link href="/login">Sign in</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <a href="#workflow">View workflow</a>
+            </Button>
           </div>
         </div>
 

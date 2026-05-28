@@ -1,10 +1,16 @@
 import Image from "next/image"
 import Link from "next/link"
 
+import { ThemeToggle } from "@/features/theme-toggle"
+import { Button } from "@/shared/ui"
+
 export function LoginPage() {
   return (
     <main className="login-shell">
       <section className="login-panel" aria-labelledby="login-title">
+        <div className="login-panel-toolbar">
+          <ThemeToggle />
+        </div>
         <Image
           src="/icon-light.svg"
           alt=""
@@ -20,9 +26,9 @@ export function LoginPage() {
             auth foundation task.
           </p>
         </div>
-        <Link className="primary-button" href="/">
-          Back to welcome
-        </Link>
+        <Button asChild size="lg">
+          <Link href="/">Back to welcome</Link>
+        </Button>
       </section>
     </main>
   )

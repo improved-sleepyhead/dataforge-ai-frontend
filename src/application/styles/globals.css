@@ -2,19 +2,77 @@
 
 :root {
   color-scheme: light;
-  --background: #f7f7f3;
-  --foreground: #241f31;
-  --muted: #625d6d;
-  --surface: #ffffff;
-  --surface-strong: #efeee8;
-  --border: #dedbd2;
-  --accent: #1d6f55;
-  --accent-foreground: #ffffff;
-  --focus: #74b69f;
+  --background: #f4f2ea;
+  --foreground: #1f1b2b;
+  --card: #fffef9;
+  --card-foreground: #1f1b2b;
+  --popover: #fffef9;
+  --popover-foreground: #1f1b2b;
+  --primary: #255d4f;
+  --primary-foreground: #f2f7f4;
+  --secondary: #ece7d8;
+  --secondary-foreground: #302a3f;
+  --muted: #e4e0d3;
+  --muted-foreground: #5f576f;
+  --accent: #d3e1c9;
+  --accent-foreground: #203e34;
+  --destructive: #9a2f3f;
+  --border: #d2ccbc;
+  --input: #d7d1c3;
+  --ring: #4e8a7b;
+  --radius: 0.55rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0f1418;
+  --foreground: #e5ddd2;
+  --card: #161d22;
+  --card-foreground: #ece4d8;
+  --popover: #161d22;
+  --popover-foreground: #ece4d8;
+  --primary: #7fb7a8;
+  --primary-foreground: #0f1418;
+  --secondary: #1c252d;
+  --secondary-foreground: #e5ddd2;
+  --muted: #1d2831;
+  --muted-foreground: #abbaa9;
+  --accent: #213b34;
+  --accent-foreground: #cfe7dc;
+  --destructive: #b04555;
+  --border: #2c3741;
+  --input: #2c3741;
+  --ring: #88c7b7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 * {
   box-sizing: border-box;
+  border-color: var(--border);
 }
 
 html {
@@ -27,7 +85,13 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino,
+    "URW Palladio L", serif;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgb(127 183 168 / 16%), transparent 38%),
+    radial-gradient(circle at 80% 90%, rgb(154 47 63 / 12%), transparent 35%);
+  background-attachment: fixed;
 }
 
 a {
@@ -41,7 +105,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--ring);
   outline-offset: 3px;
 }
 
@@ -60,8 +124,14 @@ img {
   gap: 24px;
 }
 
+.welcome-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .secondary-link {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -90,7 +160,7 @@ img {
 .hero-copy p {
   max-width: 620px;
   margin: 28px 0 0;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 1.2rem;
   line-height: 1.7;
 }
@@ -102,35 +172,13 @@ img {
   margin-top: 36px;
 }
 
-.primary-button,
-.secondary-button {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  padding: 0 20px;
-  font-size: 0.95rem;
-  font-weight: 800;
-}
-
-.primary-button {
-  background: var(--accent);
-  color: var(--accent-foreground);
-}
-
-.secondary-button {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--foreground);
-}
-
 .workflow-panel,
 .login-panel {
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  box-shadow: 0 18px 70px rgb(36 31 49 / 10%);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  box-shadow: 0 18px 70px rgb(22 29 34 / 18%);
+  backdrop-filter: blur(4px);
 }
 
 .workflow-panel {
@@ -147,7 +195,7 @@ img {
 
 .eyebrow {
   margin: 0 0 4px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -172,14 +220,14 @@ img {
   align-items: center;
   min-height: 56px;
   border-radius: 6px;
-  background: var(--surface-strong);
+  background: color-mix(in srgb, var(--secondary) 72%, transparent);
   padding: 0 16px;
   color: var(--foreground);
   font-weight: 800;
 }
 
 .workflow-list span {
-  color: var(--accent);
+  color: var(--primary);
   font-size: 0.84rem;
 }
 
@@ -195,6 +243,11 @@ img {
   padding: 32px;
 }
 
+.login-panel-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .login-panel h1 {
   margin: 0;
   font-size: 2rem;
@@ -203,7 +256,7 @@ img {
 
 .login-panel p {
   margin: 12px 0 0;
-  color: var(--muted);
+  color: var(--muted-foreground);
   line-height: 1.7;
 }
 
@@ -234,8 +287,7 @@ img {
     height: auto;
   }
 
-  .primary-button,
-  .secondary-button {
+  .hero-actions > * {
     width: 100%;
   }
 }
