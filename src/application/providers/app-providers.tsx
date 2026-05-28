@@ -1,5 +1,6 @@
 "use client"
 
+import { QueryProvider } from "./query-provider"
 import { ThemeProvider } from "./theme-provider"
 
 import type { ReactNode } from "react"
@@ -16,7 +17,7 @@ export function AppProviders({ children }: AppProvidersProps) {
       enableSystem
       disableTransitionOnChange
     >
-      {children}
+      <QueryProvider>{children}</QueryProvider>
     </ThemeProvider>
   )
 }
